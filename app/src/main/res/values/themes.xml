@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme -->
+    <style name="Base.Theme.InvoiceGenerator" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Status bar color -->
+        <item name="android:statusBarColor">#4F46E5</item>
+
+    </style>
+
+    <style name="Theme.InvoiceGenerator" parent="Base.Theme.InvoiceGenerator" />
+
+</resources>
