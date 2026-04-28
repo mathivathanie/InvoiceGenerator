@@ -63,12 +63,39 @@
             android:textColor="@android:color/black"
             android:layout_marginTop="15dp"/>
 
+        <!-- Photo Proof Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Attach Proof (Optional)"
+            android:textSize="16sp"
+            android:textColor="@android:color/black"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp"/>
+
+        <ImageView
+            android:id="@+id/ivProof"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="#D1D5DB"
+            android:scaleType="centerInside"
+            android:src="@android:drawable/ic_menu_camera"
+            android:layout_marginBottom="10dp"/>
+
+        <Button
+            android:id="@+id/btnCapture"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Capture Photo"
+            android:layout_gravity="center"
+            android:backgroundTint="#6366F1"/>
+
         <!-- Generate Button -->
         <Button
             android:id="@+id/btnGenerate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Generate QR Code"
+            android:text="Generate Invoice"
             android:textColor="@android:color/white"
             android:backgroundTint="#4F46E5"
             android:layout_marginTop="25dp"/>

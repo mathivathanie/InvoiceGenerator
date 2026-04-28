@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<invoice_template>
+    <company_name>Invoice Generator Co.</company_name>
+    <currency>INR</currency>
+    <default_tax>18%</default_tax>
+    <footer_text>Thank you for your business!</footer_text>
+</invoice_template>

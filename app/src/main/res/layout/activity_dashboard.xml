@@ -4,9 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#EAF0FF"
-    android:fitsSystemWindows="true">
-
+    android:background="#F3F4F6">
 
     <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
@@ -17,48 +15,118 @@
         android:title="Invoice Generator"
         android:titleTextColor="@android:color/white"/>
 
-
-    <!-- Centered Content -->
-    <LinearLayout
+    <!-- Business News RSS Ticker -->
+    <TextView
+        android:id="@+id/txtNews"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:padding="24dp">
+        android:layout_height="wrap_content"
+        android:background="#1E1B4B"
+        android:textColor="#FBBF24"
+        android:padding="8dp"
+        android:textSize="12sp"
+        android:text="Loading business insights..."
+        android:ellipsize="marquee"
+        android:singleLine="true"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:scrollHorizontally="true"/>
 
-        <!-- Create Invoice Button -->
-        <Button
-            android:id="@+id/btnCreateInvoice"
-            android:layout_width="250dp"
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="+ Create New Invoice"
-            android:textColor="@android:color/white"
-            android:backgroundTint="#4F46E5"
-            android:layout_marginBottom="25dp"/>
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <!-- Invoice Item -->
-        <TextView
-            android:id="@+id/tvInvoiceItem"
-            android:layout_width="250dp"
-            android:layout_height="wrap_content"
-            android:text="Invoice #001 - Unpaid"
-            android:background="#FFFFFF"
-            android:padding="18dp"
-            android:textSize="16sp"
-            android:gravity="center"
-            android:longClickable="true"
-            android:layout_marginBottom="25dp"/>
+            <!-- Sync Status Indicator -->
+            <TextView
+                android:id="@+id/txtSyncStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Checking Sync Status..."
+                android:textSize="14sp"
+                android:layout_gravity="end"
+                android:layout_marginBottom="10dp"/>
 
-        <!-- Popup Button -->
-        <Button
-            android:id="@+id/btnPopup"
-            android:layout_width="200dp"
-            android:layout_height="wrap_content"
-            android:text="Change Status"
-            android:backgroundTint="#4F46E5"
-            android:textColor="@android:color/white"/>
+            <!-- Create Button -->
+            <Button
+                android:id="@+id/btnCreateInvoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="+ Create New Invoice"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#4F46E5"/>
 
-    </LinearLayout>
+            <!-- Counters -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="false">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total"/>
+                    <TextView
+                        android:id="@+id/txtTotalInvoices"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Paid"/>
+                    <TextView
+                        android:id="@+id/txtPaidInvoices"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="#10B981"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="💡 Tip: Shake your phone to create a new invoice!"
+                android:textSize="12sp"
+                android:textColor="#6B7280"
+                android:gravity="center"
+                android:layout_marginTop="10dp"/>
+
+            <!-- List -->
+            <ListView
+                android:id="@+id/listInvoices"
+                android:layout_width="match_parent"
+                android:layout_height="400dp"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="12dp"
+                android:layout_marginTop="16dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
 
 </LinearLayout>

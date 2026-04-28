@@ -15,7 +15,7 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        val loginBtn = findViewById<Button>(R.id.btnLogin)
+        val loginBtn = findViewById<Button>(R.id.loginButton)
 
         loginBtn.setOnClickListener {
 
@@ -29,6 +29,10 @@ class LoginActivity : AppCompatActivity() {
             builder.setNegativeButton("Cancel", null)
             builder.show()
         }
+        val sharedPref = getSharedPreferences("InvoiceApp", MODE_PRIVATE)
+        val editor = sharedPref.edit()
+        editor.putBoolean("isLoggedIn", true)
+        editor.apply()
 
     }
 }
